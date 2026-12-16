@@ -80,7 +80,28 @@ JOURNAL_DAILY_FOLDER="Journal/Daily"     # folder inside the vault
 JOURNAL_DAILY_FORMAT="%Y/%m/%Y-%m-%d"    # note name as a date(1) format
 JOURNAL_DAILY_TEMPLATE="Templates/Daily" # template note, .md optional
 JOURNAL_SECTION="## Log"                 # heading to write under; default is the end of the note
+JOURNAL_FOLLOWUP_SECTION="## Follow-ups" # heading for follow-up checkboxes; default keeps them in the callout
 ```
+
+With `JOURNAL_FOLLOWUP_SECTION` set, each actionable `Next:` becomes a `- [ ]` checkbox under that heading, so you can tick it off and search for it. `Open:` questions stay in the callout. The skill never ticks or removes a checkbox.
+
+A daily template that fits these settings:
+
+```
+---
+date: {{date}}
+tags: [daily]
+---
+# {{date:dddd, MMMM D, YYYY}}
+
+## Focus
+
+## Log
+
+## Follow-ups
+```
+
+Leave out placeholder bullets; the skill writes into an empty section and adds a missing heading itself.
 
 The vault stores its name format in moment.js syntax, which the plugin cannot translate. If it is anything other than `YYYY-MM-DD`, the skill stops and asks for `JOURNAL_DAILY_FORMAT`.
 
