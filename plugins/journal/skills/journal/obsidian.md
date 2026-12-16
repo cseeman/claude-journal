@@ -32,15 +32,17 @@ Never edit the template file itself.
 
 Two topics are two callouts with one blank line between them. Skip a `Next:` or `Open:` bullet already in today's note unless its status changed. Skip the Notion auto-link backtick rule; Obsidian does not auto-link.
 
-**3. Place the entry.**
-- Section is `none`: after the last line of the note.
-- Section is a heading: at the end of that section, which runs until the next heading of the same or higher level or the end of the note. If the section holds only an empty placeholder bullet (`- ` or `- [ ] `), replace that bullet. If the heading is missing, add it at the end of the note and put the entry under it.
+**3. Split out follow-ups**, only when "Follow-up section" is a heading. Each `Next:` that the user can act on and tick off becomes a `- [ ] <action, starts with a verb>` checkbox instead of a callout bullet. An `Open:` question stays in the callout. Skip a checkbox whose action already appears unchecked anywhere in today's note.
 
-Keep exactly one blank line before and after each callout, so it never joins a list above or below it.
+**4. Place the entry.** The callout goes in "Section" and any checkboxes go in "Follow-up section", each by the same rule:
+- `none`: after the last line of the note.
+- A heading: at the end of that section, which runs until the next heading of the same or higher level or the end of the note. If the section holds only an empty placeholder bullet (`- ` or `- [ ] `), replace that bullet. If the heading is missing, add it at the end of the note.
 
-**4. Write.** Existing note: one `Edit` that changes only the insertion point. New note: one `Write` of the full body with the entry placed. A successful call is the verification.
+Keep exactly one blank line before and after each callout, so it never joins a list above or below it. Checkboxes join the existing list in their section.
 
-**5. Confirm.** Report the headline(s) written and the note path.
+**5. Write.** Existing note: one `Edit` per insertion point, each changing only that point. New note: one `Write` of the full body with everything placed. A successful call is the verification.
+
+**6. Confirm.** Report the headline(s) and any follow-ups written, and the note path.
 
 ## Start day
 
@@ -49,4 +51,5 @@ If "Daily note exists" is `yes`, report "already started" with the path and chan
 <hard-rules>
   <rule>IMPORTANT: Never rewrite, reorder, or reformat existing lines of the note. Only insert, apart from replacing an empty placeholder bullet.</rule>
   <rule>Never create a second note for a date that already has one.</rule>
+  <rule>Never tick, untick, or remove an existing checkbox.</rule>
 </hard-rules>
