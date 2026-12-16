@@ -14,6 +14,7 @@ case "$1" in
   +%m) echo "$FAKE_MONTH" ;;
   +%u) echo "$FAKE_WEEKDAY" ;;
   +%Y-%m-%d) echo "2026-$FAKE_MONTH-15" ;;
+  +%Y/%m/%Y-%m-%d) echo "2026/$FAKE_MONTH/2026-$FAKE_MONTH-15" ;;
   *) echo "Fake 2026" ;;
 esac
 STUB
@@ -59,6 +60,40 @@ expect "missing config" "NOT CONFIGURED" "$(run XDG_CONFIG_HOME="$tmp/empty")"
 expect "too few colors" "JOURNAL_COLORS needs 4 values (found 1)" "$(run JOURNAL_COLORS=red_bg)"
 expect "too few icons" "JOURNAL_ICONS needs 7 values (found 2)" "$(run JOURNAL_ICONS="x y")"
 expect "glob stays literal" "Callout icon: *" "$(run JOURNAL_ICONS="* * * * * * *")"
+
+vault="$tmp/vault"
+mkdir -p "$vault/.obsidian" "$vault/Daily" "$vault/Templates"
+touch "$vault/Templates/Daily.md" "$vault/Daily/2026-02-15.md"
+cat > "$vault/.obsidian/daily-notes.json" <<'JSON'
+{
+  "folder": "Daily",
+  "format": "YYYY-MM-DD",
+  "template": "Templates/Daily"
+}
+JSON
+bare="$tmp/bare"
+mkdir -p "$bare"
+obsidian() { run JOURNAL_BACKEND=obsidian JOURNAL_VAULT="$vault" "$@"; }
+
+expect "obsidian backend" "Backend: obsidian" "$(obsidian)"
+expect "obsidian winter callout" "Callout type: info" "$(obsidian)"
+expect "obsidian summer callout" "Callout type: question" "$(obsidian FAKE_MONTH=07)"
+expect "obsidian note from settings" "Daily note: $vault/Daily/2026-01-15.md" "$(obsidian)"
+expect "obsidian note missing" "Daily note exists: no" "$(obsidian)"
+expect "obsidian note exists" "Daily note exists: yes" "$(obsidian FAKE_MONTH=02)"
+expect "obsidian template from settings" "Template: $vault/Templates/Daily.md" "$(obsidian)"
+expect "obsidian folder override" "Daily note: $vault/Journal/2026-01-15.md" "$(obsidian JOURNAL_DAILY_FOLDER=Journal/)"
+expect "obsidian template missing" "Template: none ($vault/Nope.md does not exist)" "$(obsidian JOURNAL_DAILY_TEMPLATE=Nope)"
+expect "obsidian no settings" "Daily note: $bare/2026-01-15.md" "$(run JOURNAL_BACKEND=obsidian JOURNAL_VAULT="$bare")"
+expect "obsidian no settings template" "Template: none" "$(run JOURNAL_BACKEND=obsidian JOURNAL_VAULT="$bare")"
+expect "obsidian default section" "Section: none, append to the end of the note" "$(obsidian)"
+expect "obsidian section" "Section: ## Log" "$(obsidian JOURNAL_SECTION="## Log")"
+expect "obsidian missing vault" "set JOURNAL_VAULT" "$(run JOURNAL_BACKEND=obsidian JOURNAL_VAULT="$tmp/nope")"
+expect "unknown backend" "(found 'evernote')" "$(run JOURNAL_BACKEND=evernote)"
+
+sed -i '' 's/YYYY-MM-DD/YYYY\/MM\/YYYY-MM-DD/' "$vault/.obsidian/daily-notes.json"
+expect "obsidian moment format needs override" "names daily notes 'YYYY/MM/YYYY-MM-DD'" "$(obsidian)"
+expect "obsidian format override" "Daily note: $vault/Daily/2026/01/2026-01-15.md" "$(obsidian JOURNAL_DAILY_FORMAT=%Y/%m/%Y-%m-%d)"
 
 if [ "$failures" -ne 0 ]; then
   echo "$failures failed"

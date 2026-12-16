@@ -1,9 +1,9 @@
 ---
 name: journal
-description: Record this session's work as an entry in my Notion work journal. Use when wrapping up a Claude Code session or logging work. Not for other Notion edits.
+description: Record this session's work as an entry in my work journal in Notion or Obsidian. Use when wrapping up a Claude Code session or logging work. Not for other Notion edits.
 argument-hint: "[entry text (optional)]"
 disable-model-invocation: true
-allowed-tools: mcp__notion__notion-query-data-sources, mcp__notion__notion-fetch, mcp__notion__notion-create-pages, mcp__notion__notion-update-page, mcp__notion__notion-create-view, mcp__notion_personal__notion-query-data-sources, mcp__notion_personal__notion-fetch, mcp__notion_personal__notion-create-pages, mcp__notion_personal__notion-update-page, mcp__notion_personal__notion-create-view, Read
+allowed-tools: mcp__notion__notion-query-data-sources, mcp__notion__notion-fetch, mcp__notion__notion-create-pages, mcp__notion__notion-update-page, mcp__notion__notion-create-view, mcp__notion_personal__notion-query-data-sources, mcp__notion_personal__notion-fetch, mcp__notion_personal__notion-create-pages, mcp__notion_personal__notion-update-page, mcp__notion_personal__notion-create-view, Read, Write, Edit
 ---
 
 ## Today
@@ -11,6 +11,8 @@ allowed-tools: mcp__notion__notion-query-data-sources, mcp__notion__notion-fetch
 !`"${CLAUDE_SKILL_DIR}/today.sh"`
 
 Do not infer any of these values from memory. If the block above says NOT CONFIGURED, show its instructions to the user and stop.
+
+If it says `Backend: obsidian`, read `${CLAUDE_SKILL_DIR}/obsidian.md` and follow its "Journal" section instead of everything below.
 
 ## Where the journal lives
 
