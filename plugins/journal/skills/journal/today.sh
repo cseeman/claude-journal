@@ -5,19 +5,44 @@
 config="${XDG_CONFIG_HOME:-$HOME/.config}/claude-journal/config"
 [ -f "$config" ] && . "$config"
 
-if [ -z "$JOURNAL_DATA_SOURCE_ID" ]; then
-  cat <<MSG
+backend=${JOURNAL_BACKEND:-notion}
+
+case $backend in
+  notion)
+    if [ -z "$JOURNAL_DATA_SOURCE_ID" ]; then
+      cat <<MSG
 - NOT CONFIGURED. Create $config containing:
   JOURNAL_DATA_SOURCE_ID="<uuid of your Work Journal data source>"
   Find the uuid by fetching your journal database with the Notion MCP and
   reading the collection:// url of its data source. See the plugin README.
 MSG
-  exit 0
-fi
+      exit 0
+    fi
+    default_colors="blue_bg green_bg yellow_bg orange_bg"
+    ;;
+  obsidian)
+    vault=${JOURNAL_VAULT/#\~/$HOME}
+    if [ -z "$vault" ] || [ ! -d "$vault" ]; then
+      cat <<MSG
+- NOT CONFIGURED. In $config, set JOURNAL_VAULT to the absolute path of an
+  existing Obsidian vault (found '${JOURNAL_VAULT}'). See the plugin README.
+MSG
+      exit 0
+    fi
+    default_colors="info success question warning"
+    ;;
+  *)
+    cat <<MSG
+- NOT CONFIGURED. In $config, JOURNAL_BACKEND must be notion or obsidian
+  (found '$backend'). See the plugin README.
+MSG
+    exit 0
+    ;;
+esac
 
 # These lists rely on word splitting, but a * in one must stay literal.
 set -f
-colors=(${JOURNAL_COLORS:-blue_bg green_bg yellow_bg orange_bg})
+colors=(${JOURNAL_COLORS:-$default_colors})
 icons=(${JOURNAL_ICONS:-🌙 ⚔️ 🪶 ⚡ 🌸 🪐 ☀️})
 set +f
 
@@ -41,9 +66,51 @@ esac
 weekday=$(( $(date +%u) - 1 ))
 icon=${icons[$weekday]}
 
+if [ "$backend" = "notion" ]; then
+  echo "- Backend: notion"
+  echo "- ISO date: $(date +%Y-%m-%d)"
+  echo "- Month label: $(date '+%B %Y')"
+  echo "- Callout icon: $icon"
+  echo "- Callout color: $color"
+  echo "- Data source id: $JOURNAL_DATA_SOURCE_ID"
+  echo "- MCP server: ${JOURNAL_MCP_SERVER:-notion}"
+  exit 0
+fi
+
+# Obsidian's Daily notes settings fill any key the config leaves unset.
+settings="$vault/.obsidian/daily-notes.json"
+setting() {
+  [ -f "$settings" ] && sed -n "s/.*\"$1\" *: *\"\([^\"]*\)\".*/\1/p" "$settings" | head -n 1
+}
+
+# The vault stores a moment.js format, which date(1) cannot read.
+moment_format=$(setting format)
+if [ -z "$JOURNAL_DAILY_FORMAT" ] && [ -n "$moment_format" ] && [ "$moment_format" != "YYYY-MM-DD" ]; then
+  cat <<MSG
+- NOT CONFIGURED. Your vault names daily notes '$moment_format'. In $config,
+  set JOURNAL_DAILY_FORMAT to the same name as a date(1) format, for example
+  "%Y/%m/%Y-%m-%d". See the plugin README.
+MSG
+  exit 0
+fi
+
+folder=${JOURNAL_DAILY_FOLDER:-$(setting folder)}
+folder=${folder%/}
+note="$vault/${folder:+$folder/}$(date +"${JOURNAL_DAILY_FORMAT:-%Y-%m-%d}").md"
+
+template=${JOURNAL_DAILY_TEMPLATE:-$(setting template)}
+if [ -n "$template" ]; then
+  template="$vault/${template%.md}.md"
+  [ -f "$template" ] || template="none ($template does not exist)"
+fi
+
+echo "- Backend: obsidian"
 echo "- ISO date: $(date +%Y-%m-%d)"
-echo "- Month label: $(date '+%B %Y')"
+echo "- Long date: $(date '+%A, %B %-d, %Y')"
+echo "- Time: $(date +%H:%M)"
 echo "- Callout icon: $icon"
-echo "- Callout color: $color"
-echo "- Data source id: $JOURNAL_DATA_SOURCE_ID"
-echo "- MCP server: ${JOURNAL_MCP_SERVER:-notion}"
+echo "- Callout type: $color"
+echo "- Daily note: $note"
+echo "- Daily note exists: $([ -f "$note" ] && echo yes || echo no)"
+echo "- Template: ${template:-none}"
+echo "- Section: ${JOURNAL_SECTION:-none, append to the end of the note}"
