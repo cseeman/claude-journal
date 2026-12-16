@@ -1,8 +1,8 @@
 ---
 name: start-day
-description: Create today's empty page in my Notion work journal with the right properties, ready for notes. Use at the start of a work day. Not for logging session work (use /journal:journal).
+description: Create today's empty page in my work journal in Notion or Obsidian, ready for notes. Use at the start of a work day. Not for logging session work (use /journal:journal).
 disable-model-invocation: true
-allowed-tools: mcp__notion__notion-query-data-sources, mcp__notion__notion-fetch, mcp__notion__notion-create-pages, mcp__notion__notion-update-page, mcp__notion__notion-create-view, mcp__notion_personal__notion-query-data-sources, mcp__notion_personal__notion-fetch, mcp__notion_personal__notion-create-pages, mcp__notion_personal__notion-update-page, mcp__notion_personal__notion-create-view, Read
+allowed-tools: mcp__notion__notion-query-data-sources, mcp__notion__notion-fetch, mcp__notion__notion-create-pages, mcp__notion__notion-update-page, mcp__notion__notion-create-view, mcp__notion_personal__notion-query-data-sources, mcp__notion_personal__notion-fetch, mcp__notion_personal__notion-create-pages, mcp__notion_personal__notion-update-page, mcp__notion_personal__notion-create-view, Read, Write, Edit
 ---
 
 ## Today
@@ -10,6 +10,8 @@ allowed-tools: mcp__notion__notion-query-data-sources, mcp__notion__notion-fetch
 !`"${CLAUDE_SKILL_DIR}/../journal/today.sh"`
 
 Do not infer any of these values from memory. If the block above says NOT CONFIGURED, show its instructions to the user and stop.
+
+If it says `Backend: obsidian`, read `${CLAUDE_SKILL_DIR}/../journal/obsidian.md` and follow its "Start day" section instead of everything below.
 
 ## Where the journal lives
 
