@@ -88,6 +88,8 @@ expect "obsidian no settings" "Daily note: $bare/2026-01-15.md" "$(run JOURNAL_B
 expect "obsidian no settings template" "Template: none" "$(run JOURNAL_BACKEND=obsidian JOURNAL_VAULT="$bare")"
 expect "obsidian default section" "Section: none, append to the end of the note" "$(obsidian)"
 expect "obsidian section" "Section: ## Log" "$(obsidian JOURNAL_SECTION="## Log")"
+expect "obsidian default follow-up section" "Follow-up section: none" "$(obsidian)"
+expect "obsidian follow-up section" "Follow-up section: ## Follow-ups" "$(obsidian JOURNAL_FOLLOWUP_SECTION="## Follow-ups")"
 expect "obsidian missing vault" "set JOURNAL_VAULT" "$(run JOURNAL_BACKEND=obsidian JOURNAL_VAULT="$tmp/nope")"
 expect "unknown backend" "(found 'evernote')" "$(run JOURNAL_BACKEND=evernote)"
 
