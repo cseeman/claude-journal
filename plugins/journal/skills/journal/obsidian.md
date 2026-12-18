@@ -1,6 +1,6 @@
 # Obsidian backend
 
-Read this only when the Today block says `Backend: obsidian`. Every value named below ("Daily note", "Template", "Section", and the rest) comes from the Today block. Work only with the Read, Edit, and Write tools; never touch any file but the daily note.
+Read this only when the Today block says `Backend: obsidian`. Every value named below ("Daily note", "Template", "Section", and the rest) comes from the Today block. Work only with the Read, Edit, and Write tools; never touch any file but the daily note and, under "Meeting note", the meeting's own note.
 
 ## Create the daily note
 
@@ -16,6 +16,18 @@ Only when "Daily note exists" is `no`.
   ```
 
 Never edit the template file itself.
+
+## Meeting note
+
+Takes a meeting name, a start time (`HH:MM`, 24-hour), whether it is a 1:1, and optionally the attendees' names.
+
+1. **Name it** `<ISO date> <meeting name>`, with each of `/ \ : * ? " < > | # ^ [ ]` replaced by `-`. The note is `<Meetings folder>/<name>.md`.
+2. **Create it** only if that file does not exist; never change an existing meeting note.
+   - Template: the 1:1 template for a 1:1 when it is a path, otherwise the Meeting template. Fill the variables as in "Create the daily note", except `{{title}}` becomes the note's name and `{{time}}` the start time.
+   - Template is none: use frontmatter `date`, `time`, `tags: [meeting]` and `attendees`, then `# <meeting name>`.
+   - With attendees: set the frontmatter `attendees:` to a YAML list of their names, leaving out the user. For a 1:1, also set `with:` to the other person's name when the frontmatter has that key.
+   - Never copy the event's description or body: it holds join links and passcodes.
+3. **Link it** from the daily note, only when "Meetings section" is a heading and that section has no `[[<name>]]` yet. Create the daily note first if it does not exist. The link is `- <HH:MM> [[<name>]]`, placed in the Meetings section before the first link with a later time, or at the end of the section. If the heading is missing, add it directly above "Section" when that heading exists, otherwise at the end of the note.
 
 ## Journal
 

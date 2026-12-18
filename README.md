@@ -81,6 +81,10 @@ JOURNAL_DAILY_FORMAT="%Y/%m/%Y-%m-%d"    # note name as a date(1) format
 JOURNAL_DAILY_TEMPLATE="Templates/Daily" # template note, .md optional
 JOURNAL_SECTION="## Log"                 # heading to write under; default is the end of the note
 JOURNAL_FOLLOWUP_SECTION="## Follow-ups" # heading for follow-up checkboxes; default keeps them in the callout
+JOURNAL_MEETINGS_FOLDER="Meetings"        # folder for meeting notes; this is the default
+JOURNAL_MEETING_TEMPLATE="Templates/Meeting"   # template for a new meeting note
+JOURNAL_ONE_ON_ONE_TEMPLATE="Templates/1-1"    # template for a 1:1; default is the meeting template
+JOURNAL_MEETINGS_SECTION="## Meetings"   # heading in the daily note that links each meeting note
 ```
 
 With `JOURNAL_FOLLOWUP_SECTION` set, each actionable `Next:` becomes a `- [ ]` checkbox under that heading, so you can tick it off and search for it. `Open:` questions stay in the callout. The skill never ticks or removes a checkbox.
@@ -95,6 +99,8 @@ tags: [daily]
 # {{date:dddd, MMMM D, YYYY}}
 
 ## Focus
+
+## Meetings
 
 ## Log
 
@@ -118,7 +124,9 @@ The default types `info success question warning` render blue, green, yellow, an
 
 A new daily note is built from the template, filling `{{date}}`, `{{title}}`, `{{time}}`, and `{{date:FORMAT}}`. Without a template it gets `date` and `tags: [work, daily]` frontmatter. There is no monthly index page in Obsidian; a Bases or Dataview query over the daily folder does that job.
 
-The skills pre-approve Read, Write, and Edit so a run does not prompt. Their instructions limit writes to today's daily note.
+The skills pre-approve Read, Write, and Edit so a run does not prompt. Their instructions limit writes to today's daily note and new meeting notes.
+
+A meeting note is named `<date> <meeting name>` in the meetings folder and built from the meeting template, or the 1:1 template for a meeting with one other person. An existing meeting note is never changed. With `JOURNAL_MEETINGS_SECTION` set, the daily note links each one in time order: `- 13:30 [[2026-12-18 Christine & Colin 1-1]]`.
 
 ## Customizing
 
@@ -139,6 +147,7 @@ Notion colors are callout backgrounds: `gray_bg`, `brown_bg`, `orange_bg`, `yell
 
 - `/journal:journal` composes the entry from the session.
 - `/journal:journal <text>` uses your text as the bullets and still composes the headline and metadata line.
+- `/journal:meeting <name> [HH:MM] [with <names>]` creates a meeting note and links it from today's note (Obsidian only).
 - `/journal:start-day` creates today's page with its properties set and nothing in the body, ready for your own notes. If the page exists, it fixes wrong `Tags` or `Start Date` and leaves the body alone. In Obsidian it creates today's note from the template and leaves an existing note untouched.
 
 ## How it works
