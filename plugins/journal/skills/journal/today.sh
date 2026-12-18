@@ -98,6 +98,15 @@ folder=${JOURNAL_DAILY_FOLDER:-$(setting folder)}
 folder=${folder%/}
 note="$vault/${folder:+$folder/}$(date +"${JOURNAL_DAILY_FORMAT:-%Y-%m-%d}").md"
 
+# Only flat ISO-named notes sort by name, so other formats report none.
+previous=""
+if [ -z "$JOURNAL_DAILY_FORMAT" ]; then
+  today_name=$(basename "$note")
+  for candidate in "$vault/${folder:+$folder/}"[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9].md; do
+    [ -f "$candidate" ] && [[ $(basename "$candidate") < $today_name ]] && previous=$candidate
+  done
+fi
+
 template_path() {
   [ -z "$1" ] && return
   local path="$vault/${1%.md}.md"
@@ -118,6 +127,7 @@ echo "- Callout icon: $icon"
 echo "- Callout type: $color"
 echo "- Daily note: $note"
 echo "- Daily note exists: $([ -f "$note" ] && echo yes || echo no)"
+echo "- Previous daily note: ${previous:-none}"
 echo "- Template: ${template:-none}"
 echo "- Section: ${JOURNAL_SECTION:-none, append to the end of the note}"
 echo "- Follow-up section: ${JOURNAL_FOLLOWUP_SECTION:-none}"

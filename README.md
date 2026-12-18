@@ -149,7 +149,7 @@ Notion colors are callout backgrounds: `gray_bg`, `brown_bg`, `orange_bg`, `yell
 - `/journal:journal` composes the entry from the session.
 - `/journal:journal <text>` uses your text as the bullets and still composes the headline and metadata line.
 - `/journal:meeting <name> [HH:MM] [with <names>]` creates a meeting note and links it from today's note (Obsidian only).
-- `/journal:start-day` creates today's page with its properties set and nothing in the body, ready for your own notes. If the page exists, it fixes wrong `Tags` or `Start Date` and leaves the body alone. In Obsidian it creates today's note from the template and leaves an existing note's text untouched. With `JOURNAL_MEETING_STUBS="yes"` and a calendar connector (Microsoft 365), it also creates a meeting note for each of today's meetings and links it, skipping all-day, cancelled, declined and free events and events with no one else invited. Run it again after a calendar change to add the new ones.
+- `/journal:start-day` creates today's page with its properties set and nothing in the body, ready for your own notes. If the page exists, it fixes wrong `Tags` or `Start Date` and leaves the body alone. In Obsidian it creates today's note from the template and leaves an existing note's text untouched. With `JOURNAL_MEETING_STUBS="yes"` and a calendar connector (Microsoft 365), it also creates a meeting note for each of today's meetings and links it, skipping all-day, cancelled, declined and free events and events with no one else invited. Run it again after a calendar change to add the new ones. Its report also lists the unchecked follow-ups left in the previous daily note, without copying them.
 
 ## How it works
 

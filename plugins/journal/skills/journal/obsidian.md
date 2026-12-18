@@ -65,7 +65,7 @@ Keep exactly one blank line before and after each callout, so it never joins a l
 - Skip all-day, cancelled and declined events, events shown as free, and events with no attendee besides the user.
 - For each other event, follow "Meeting note": the subject is the name, the start time as the calendar gives it, the attendees' display names, and a 1:1 when exactly one other person attends.
 
-**3. Report** whether the note was created or already started, its path, and each meeting note as created, already there, or skipped with the reason.
+**3. Report** whether the note was created or already started, its path, and each meeting note as created, already there, or skipped with the reason. When "Previous daily note" is a path, read it and list its unchecked checkboxes that have text, so nothing open is forgotten. Only report them; never copy them into today's note.
 
 <hard-rules>
   <rule>IMPORTANT: Never rewrite, reorder, or reformat existing lines of the note. Only insert, apart from replacing an empty placeholder bullet.</rule>
