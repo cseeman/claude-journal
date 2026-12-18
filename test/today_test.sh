@@ -100,6 +100,8 @@ expect "obsidian default 1:1 template" "1:1 template: none, use the meeting temp
 expect "obsidian 1:1 template" "1:1 template: $vault/Templates/1-1.md" "$(obsidian JOURNAL_ONE_ON_ONE_TEMPLATE=Templates/1-1.md)"
 expect "obsidian default meetings section" "Meetings section: none" "$(obsidian)"
 expect "obsidian meetings section" "Meetings section: ## Meetings" "$(obsidian JOURNAL_MEETINGS_SECTION="## Meetings")"
+expect "obsidian meeting stubs off by default" "Meeting stubs: no" "$(obsidian)"
+expect "obsidian meeting stubs" "Meeting stubs: yes" "$(obsidian JOURNAL_MEETING_STUBS=yes)"
 expect "obsidian missing vault" "set JOURNAL_VAULT" "$(run JOURNAL_BACKEND=obsidian JOURNAL_VAULT="$tmp/nope")"
 expect "unknown backend" "(found 'evernote')" "$(run JOURNAL_BACKEND=evernote)"
 
