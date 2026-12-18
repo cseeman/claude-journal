@@ -58,7 +58,14 @@ Keep exactly one blank line before and after each callout, so it never joins a l
 
 ## Start day
 
-If "Daily note exists" is `yes`, report "already started" with the path and change nothing. Otherwise `Write` the body from "Create the daily note" and report the path.
+**1. The daily note.** If "Daily note exists" is `no`, `Write` the body from "Create the daily note". An existing note keeps its text.
+
+**2. Meeting stubs,** only when "Meeting stubs" is `yes` and "Meetings section" is a heading. Running again later adds only what is missing.
+- List today's events with the calendar tool in this session, for example Microsoft 365 `outlook_calendar_search` with query `*`, today 00:00 to tomorrow 00:00, order `oldest`, following `nextOffset`. With no calendar tool, skip this step and say so. If the call fails, report the error and keep the daily note.
+- Skip all-day, cancelled and declined events, events shown as free, and events with no attendee besides the user.
+- For each other event, follow "Meeting note": the subject is the name, the start time as the calendar gives it, the attendees' display names, and a 1:1 when exactly one other person attends.
+
+**3. Report** whether the note was created or already started, its path, and each meeting note as created, already there, or skipped with the reason. When "Previous daily note" is a path, read it and list its unchecked checkboxes that have text, so nothing open is forgotten. Only report them; never copy them into today's note.
 
 <hard-rules>
   <rule>IMPORTANT: Never rewrite, reorder, or reformat existing lines of the note. Only insert, apart from replacing an empty placeholder bullet.</rule>

@@ -1,8 +1,8 @@
 ---
 name: start-day
-description: Create today's empty page in my work journal in Notion or Obsidian, ready for notes. Use at the start of a work day. Not for logging session work (use /journal:journal).
+description: Create today's empty page in my work journal in Notion or Obsidian, ready for notes. In Obsidian it can also create a note for each of today's meetings. Use at the start of a work day. Not for logging session work (use /journal:journal).
 disable-model-invocation: true
-allowed-tools: mcp__notion__notion-query-data-sources, mcp__notion__notion-fetch, mcp__notion__notion-create-pages, mcp__notion__notion-update-page, mcp__notion__notion-create-view, mcp__notion_personal__notion-query-data-sources, mcp__notion_personal__notion-fetch, mcp__notion_personal__notion-create-pages, mcp__notion_personal__notion-update-page, mcp__notion_personal__notion-create-view, Read, Write, Edit
+allowed-tools: mcp__notion__notion-query-data-sources, mcp__notion__notion-fetch, mcp__notion__notion-create-pages, mcp__notion__notion-update-page, mcp__notion__notion-create-view, mcp__notion_personal__notion-query-data-sources, mcp__notion_personal__notion-fetch, mcp__notion_personal__notion-create-pages, mcp__notion_personal__notion-update-page, mcp__notion_personal__notion-create-view, mcp__claude_ai_Microsoft_365__outlook_calendar_search, Read, Write, Edit
 ---
 
 ## Today
@@ -64,6 +64,6 @@ The row named the ISO date is today's page. The row named the month label is the
 </condition>
 
 <hard-rules>
-  <rule>Never write content into the daily page. This skill only sets properties.</rule>
+  <rule>Never write content into the Notion daily page. This skill only sets its properties.</rule>
   <rule>Never create a second page for a date that already has one.</rule>
 </hard-rules>
