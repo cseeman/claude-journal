@@ -98,11 +98,17 @@ folder=${JOURNAL_DAILY_FOLDER:-$(setting folder)}
 folder=${folder%/}
 note="$vault/${folder:+$folder/}$(date +"${JOURNAL_DAILY_FORMAT:-%Y-%m-%d}").md"
 
-template=${JOURNAL_DAILY_TEMPLATE:-$(setting template)}
-if [ -n "$template" ]; then
-  template="$vault/${template%.md}.md"
-  [ -f "$template" ] || template="none ($template does not exist)"
-fi
+template_path() {
+  [ -z "$1" ] && return
+  local path="$vault/${1%.md}.md"
+  [ -f "$path" ] && echo "$path" || echo "none ($path does not exist)"
+}
+
+template=$(template_path "${JOURNAL_DAILY_TEMPLATE:-$(setting template)}")
+meetings_folder=${JOURNAL_MEETINGS_FOLDER:-Meetings}
+meetings_folder=${meetings_folder%/}
+meeting_template=$(template_path "$JOURNAL_MEETING_TEMPLATE")
+one_on_one_template=$(template_path "$JOURNAL_ONE_ON_ONE_TEMPLATE")
 
 echo "- Backend: obsidian"
 echo "- ISO date: $(date +%Y-%m-%d)"
@@ -115,3 +121,7 @@ echo "- Daily note exists: $([ -f "$note" ] && echo yes || echo no)"
 echo "- Template: ${template:-none}"
 echo "- Section: ${JOURNAL_SECTION:-none, append to the end of the note}"
 echo "- Follow-up section: ${JOURNAL_FOLLOWUP_SECTION:-none}"
+echo "- Meetings folder: $vault/$meetings_folder"
+echo "- Meeting template: ${meeting_template:-none}"
+echo "- 1:1 template: ${one_on_one_template:-none, use the meeting template}"
+echo "- Meetings section: ${JOURNAL_MEETINGS_SECTION:-none}"
