@@ -102,6 +102,10 @@ expect "obsidian default meetings section" "Meetings section: none" "$(obsidian)
 expect "obsidian meetings section" "Meetings section: ## Meetings" "$(obsidian JOURNAL_MEETINGS_SECTION="## Meetings")"
 expect "obsidian meeting stubs off by default" "Meeting stubs: no" "$(obsidian)"
 expect "obsidian meeting stubs" "Meeting stubs: yes" "$(obsidian JOURNAL_MEETING_STUBS=yes)"
+touch "$vault/Daily/2025-12-31.md" "$vault/Daily/2026-01-14.md" "$vault/Daily/2026-01-16.md" "$vault/Daily/notes.md"
+expect "obsidian previous daily note" "Previous daily note: $vault/Daily/2026-01-14.md" "$(obsidian)"
+expect "obsidian no previous daily note" "Previous daily note: none" "$(run JOURNAL_BACKEND=obsidian JOURNAL_VAULT="$bare")"
+expect "obsidian previous needs iso names" "Previous daily note: none" "$(obsidian JOURNAL_DAILY_FORMAT=%Y/%m/%Y-%m-%d)"
 expect "obsidian missing vault" "set JOURNAL_VAULT" "$(run JOURNAL_BACKEND=obsidian JOURNAL_VAULT="$tmp/nope")"
 expect "unknown backend" "(found 'evernote')" "$(run JOURNAL_BACKEND=evernote)"
 
